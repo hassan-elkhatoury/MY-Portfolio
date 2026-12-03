@@ -20,10 +20,10 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug)
   if (!project) notFound()
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
-  return <main id="main-content" tabIndex={-1} className="case-page project-page pb-24">
-    <CaseProgress showChapters={false} />
+  return <main id="main-content" tabIndex={-1} className="case-page project-page">
+    <CaseProgress />
     <div className="case-page-inner">
-      <header className="case-topbar"><Link href="/#projects" className="case-back">← Back to projects</Link><a href={profile.resume} className="case-cv" target="_blank" rel="noopener noreferrer">Java backend CV ↗</a></header>
+      <header className="case-topbar"><Link href={`/#project/${slug}`} className="case-back">← Return to the project box</Link><a href={profile.resume} className="case-cv" target="_blank" rel="noopener noreferrer">Java backend CV ↗</a></header>
       <article>
         <header className="project-full-hero"><p className="case-eyebrow">PROJECT ARCHIVE / {project.category.toUpperCase()}</p><h1>{project.title}</h1><p>{project.description}</p></header>
         <ProjectPresentation project={project} fullPage />

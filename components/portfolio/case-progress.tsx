@@ -15,7 +15,7 @@ const chapters = [
 ]
 
 /** Reading line, chapter rail, and a quiet jump list for long case studies. */
-export function CaseProgress({ showChapters = true }: { showChapters?: boolean }) {
+export function CaseProgress() {
   const { paused } = useMotionPreferences()
   const { scrollYProgress } = useScroll()
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
@@ -40,7 +40,7 @@ export function CaseProgress({ showChapters = true }: { showChapters?: boolean }
   return (
     <>
       <motion.span className="case-reading-line" aria-hidden="true" style={{ scaleX: paused ? scrollYProgress : smooth }} />
-      {showChapters && <nav className="case-chapter-rail" aria-label="Case study chapters">
+      <nav className="case-chapter-rail" aria-label="Case study chapters">
         <ol>
           {chapters.map(chapter => (
             <li key={chapter.id}>
@@ -50,7 +50,7 @@ export function CaseProgress({ showChapters = true }: { showChapters?: boolean }
             </li>
           ))}
         </ol>
-      </nav>}
+      </nav>
     </>
   )
 }

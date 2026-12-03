@@ -3,10 +3,10 @@
 import { useSyncExternalStore } from "react"
 
 export const pageSections = [
-  { id: "home", tab: "home", label: "Home" },
-  { id: "selected-work", tab: "selected-work", label: "Case studies" },
-  { id: "projects", tab: "selected-work", label: "Projects" },
+  { id: "home", tab: "home", label: "Workspace" },
   { id: "journey", tab: "journey", label: "Journey" },
+  { id: "selected-work", tab: "selected-work", label: "Case studies" },
+  { id: "projects", tab: "selected-work", label: "Project box" },
   { id: "about", tab: "about", label: "About" },
   { id: "certifications", tab: "about", label: "Credentials" },
   { id: "skills", tab: "about", label: "Toolkit" },

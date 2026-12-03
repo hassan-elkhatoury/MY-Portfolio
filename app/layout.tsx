@@ -1,19 +1,27 @@
 import type { Metadata, Viewport } from 'next'
-import localFont from 'next/font/local'
+import { Bricolage_Grotesque, Caveat } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { MotionPreferencesProvider } from '@/components/portfolio/motion-preferences'
-import { SiteHeader } from '@/components/portfolio/site-header'
-import { ScrollChoreography } from '@/components/portfolio/scroll-choreography'
+import { PointerGlow } from '@/components/portfolio/pointer-glow'
 import { Analytics } from '@vercel/analytics/next'
+import { Toaster } from 'sonner'
 import './globals.css'
-import '@/components/portfolio/sections.css'
+import '@/components/portfolio/night-materials.css'
 
-const inter = localFont({ src: './fonts/inter-latin-variable.woff2', variable: '--font-inter', weight: '100 900', display: 'swap' })
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
+})
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-caveat',
+})
 
 export const metadata: Metadata = {
   title: 'Hassan El Khatoury | Java Backend Engineer',
   description: 'Computer Science Engineering student graduating in 2027. Oracle-certified Java developer with Spring Boot experience at MEF and full-stack work on MODEYA. Seeking a 2027 PFE internship.',
-  metadataBase: new URL('https://hassanelkhatoury.me'),
+  metadataBase: new URL('https://hassanelkhatoury.vercel.app'),
   keywords: [
     'Hassan El Khatoury',
     'Java Backend Engineer',
@@ -52,7 +60,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0A0F1C',
+  themeColor: '#fffdf8',
   width: 'device-width',
   initialScale: 1,
 }
@@ -63,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${caveat.variable}`}>
       <head>
         <script
           id="portfolio-motion-preferences"
@@ -76,7 +84,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Hassan El Khatoury",
-              url: "https://hassanelkhatoury.me",
+              url: "https://hassanelkhatoury.vercel.app",
               jobTitle: "Java Backend Engineer",
               sameAs: [
                 "https://github.com/hassan-elkhatoury",
@@ -104,16 +112,16 @@ export default function RootLayout({
         </a>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
         >
           <MotionPreferencesProvider>
-            <SiteHeader />
             {children}
-            <ScrollChoreography />
+            <PointerGlow />
+            <Toaster theme="dark" position="bottom-right" />
           </MotionPreferencesProvider>
         </ThemeProvider>
-        {process.env.VERCEL === '1' && <Analytics />}
+        <Analytics />
       </body>
     </html>
   )
