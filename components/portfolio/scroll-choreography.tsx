@@ -1,54 +1,28 @@
 "use client"
-
 import { useEffect } from "react"
-import { useMotionPreferences } from "./motion-preferences"
-import "./scroll-choreography.css"
+import { usePathname } from "next/navigation"
 
-/** Native scrolling owns the timeline. Only visible chapters are sampled, in one frame. */
 export function ScrollChoreography() {
-  const { paused } = useMotionPreferences()
-
+  const path = usePathname()
   useEffect(() => {
-    const chapters = Array.from(document.querySelectorAll<HTMLElement>("#journey, .portfolio-section"))
-    if (paused) {
-      chapters.forEach(chapter => chapter.style.setProperty("--scene-in", "1"))
-      return
-    }
-    const visible = new Set<HTMLElement>()
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const height = window.innerHeight
-      // Read every rectangle before writing styles; transforms never affect these section bounds.
-      const positions = Array.from(visible).map(chapter => ({ chapter, top: chapter.getBoundingClientRect().top }))
-      positions.forEach(({ chapter, top }) => {
-        const progress = Math.max(0, Math.min(1, (height - top) / (height * .78)))
-        chapter.style.setProperty("--scene-in", String(1 - Math.pow(1 - progress, 3)))
-      })
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    if (!("IntersectionObserver" in window)) return
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const chapter = entry.target as HTMLElement
-        if (entry.isIntersecting) visible.add(chapter)
-        else {
-          visible.delete(chapter)
-          chapter.style.setProperty("--scene-in", entry.boundingClientRect.top < 0 ? "1" : "0")
-        }
-      })
-      schedule()
-    }, { rootMargin: "100px 0px" })
-    chapters.forEach(chapter => observer.observe(chapter))
-    window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("resize", schedule)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", schedule)
-      chapters.forEach(chapter => chapter.style.removeProperty("--scene-in"))
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add("in-view")
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.1 })
+    function register(root: Element | Document) {
+      for (const element of root.querySelectorAll(".reveal:not(.in-view)")) observer.observe(element)
+      if (root instanceof Element && root.matches(".reveal:not(.in-view)")) observer.observe(root)
     }
-  }, [paused])
-
+    register(document)
+    const updates = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => { if (node instanceof Element) register(node) }))
+    })
+    updates.observe(document.body, { childList: true, subtree: true })
+    return () => { updates.disconnect(); observer.disconnect() }
+  }, [path])
   return null
 }

@@ -3,7 +3,7 @@ import { caseStudies } from "@/lib/case-studies"
 import { projectSlugs } from "@/lib/project-presentation"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://hassanelkhatoury.vercel.app"
+  const baseUrl = "https://hassanelkhatoury.me"
 
   return [
     {

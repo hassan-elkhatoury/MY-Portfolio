@@ -26,6 +26,7 @@ export const caseStudies: CaseStudy[] = [
     projectTitle: "MEF Fleet Management",
     title: "Connecting the moving parts of fleet management.",
     organization: "Ministry of Economy and Finance",
+    sourceUrl: "https://github.com/hassan-elkhatoury/park-auto-mef",
     eyebrow: "ENTERPRISE BACKEND / INTERNSHIP",
     role: "Software Engineering Intern",
     period: "Jul 2026 – Sep 2026",
